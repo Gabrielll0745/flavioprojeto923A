@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import pg from 'pg';
 import { Sequelize } from 'sequelize';
 
 if (!process.env.DATABASE_URL) {
@@ -10,6 +11,7 @@ const useSsl = isProduction || process.env.DATABASE_URL.includes('sslmode=requir
 
 const sequelize = new Sequelize(process.env.DATABASE_URL, {
   dialect: 'postgres',
+  dialectModule: pg,
   logging: process.env.DB_LOGGING === 'true' ? console.log : false,
   dialectOptions: useSsl ? { ssl: { require: true, rejectUnauthorized: false } } : {},
   pool: { max: 5, min: 0, acquire: 30000, idle: 10000 },

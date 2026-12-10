@@ -1,4 +1,4 @@
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { Op } from 'sequelize';
 import { sequelize, Usuario, Publicacao, Conversa, Mensagem, Proposta, Contrato, Pagamento, Avaliacao, Notificacao } from '../models/index.mjs';
